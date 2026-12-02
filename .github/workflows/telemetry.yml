@@ -22,9 +22,47 @@ jobs:
         uses: maurodesouza/github-readme-activity-graph-action@v1
         with:
           username: ${{ github.repository_owner }}
-          options: bg_color=0D1117&color=6E7681&line=B91C1C&point=E5E7EB&area=true&area_color=B91C1C&hide_border=true&hide_title=true&height=320&days=30
+          options: bg_color=0D1117&color=6E7681&line=B91C1C&point=DC2626&area=true&area_color=B91C1C&hide_border=true&hide_title=true&height=320&days=30
           output_path: dist/activity-graph.svg
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Refine activity graph spacing and points
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          p = Path("dist/activity-graph.svg")
+          svg = p.read_text(encoding="utf-8")
+
+          assert 'viewBox="0 0 1200 320"' in svg, "Unexpected viewBox in generated SVG"
+          assert 'class="ct-line"' in svg, "Missing chart line in generated SVG"
+
+          # Crop unused top title padding (y=0..56) and extra bottom padding (y=312..320)
+          svg = svg.replace('height="320"', 'height="256"', 1)
+          svg = svg.replace('viewBox="0 0 1200 320"', 'viewBox="0 56 1200 256"', 1)
+          svg = re.sub(
+              r'(<rect[^>]*id="cardBg"[^>]*?)y="0"',
+              r'\1y="56"',
+              svg,
+              count=1,
+              flags=re.DOTALL,
+          )
+
+          # Remove zero-commit dots along the y=0 baseline so only active peaks display points
+          svg = re.sub(
+              r'<line[^>]*class="ct-point"[^>]*ct:value="0"[^>]*></line>',
+              "",
+              svg,
+          )
+
+          # Subtler grid opacity and sharper peak point size
+          svg = svg.replace("stroke-width: 10px;", "stroke-width: 7px;")
+          svg = svg.replace("stroke-opacity: 0.3;", "stroke-opacity: 0.16;")
+
+          p.write_text(svg, encoding="utf-8")
+          print("Refined dist/activity-graph.svg successfully.")
+          PY
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
