@@ -4,19 +4,6 @@
   <p>Building fast, cross-platform desktop and network utilities in Rust, C#, and Go.</p>
 </div>
 
-<br />
-
-<div align="center">
-
-| Project | Description | Stack | Site |
-| :--- | :--- | :--- | :---: |
-| [**Klick**](https://github.com/efeartn/Klick) | Cross-platform auto-clicker with multi-target sequences and failsafes | `Rust` · `egui` | [↗](https://efeartn.github.io/Klick/) |
-| [**kTap**](https://github.com/efeartn/kTap) | Native keyboard &amp; mouse macro recorder, repeater, and sequence studio | `Rust` · `egui` | [↗](https://efeartn.github.io/kTap/) |
-| [**Tally**](https://github.com/efeartn/Tally) | Pure-local Steam achievement manager and multi-game idler | `C#` · `Avalonia` | [↗](https://efeartn.github.io/Tally/) |
-| [**Resolv**](https://github.com/efeartn/Resolv) | DNS protocol benchmarker (DoH/DoT/DNSSEC), privacy probe, and switcher | `Go` · `Wails` | [↗](https://efeartn.github.io/Resolv/) |
-
-</div>
-
 <div align="center">
   <br />
   <img src="https://raw.githubusercontent.com/efeartn/efeartn/main/assets/divider.svg" width="100%" alt="" />
